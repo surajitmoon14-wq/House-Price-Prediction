@@ -69,9 +69,9 @@ def test_requirements():
         with open('requirements.txt', 'r') as f:
             requirements = f.read()
         
-        # Check for pinned versions
-        if 'scikit-learn==1.3.2' in requirements:
-            print("✅ scikit-learn pinned to 1.3.2")
+        # Check for pinned versions (Python 3.13 compatible)
+        if 'scikit-learn==1.6.1' in requirements:
+            print("✅ scikit-learn pinned to 1.6.1 (Python 3.13 compatible)")
         else:
             print("❌ scikit-learn version not properly pinned")
             return False
@@ -128,10 +128,12 @@ def main():
         print("✅ Models saved with joblib (not pickle)")
         print("✅ Flask app loads models without AttributeError")
         print("✅ Predictions work correctly")
-        print("✅ Requirements.txt properly configured")
+        print("✅ Requirements.txt properly configured for Python 3.13")
         print()
-        print("The deployment should now work on Render without the")
-        print("'AttributeError: Can't get attribute '_passthrough_scorer'' error")
+        print("The deployment should now work on Render without:")
+        print("- Cython compilation errors")
+        print("- 'AttributeError: Can't get attribute' errors")
+        print("- Any Python 3.13 compatibility issues")
         return 0
     else:
         print("❌ SOME TESTS FAILED - Check the errors above")
